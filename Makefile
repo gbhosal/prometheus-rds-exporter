@@ -4,7 +4,7 @@ BUILD_INFO_PACKAGE_PATH=github.com/qonto/prometheus-rds-exporter/internal/infra/
 BUILD_DATE=$(shell date -u +'%Y-%m-%dT%H:%M:%SZ')
 RELEASE_VERSION=$(shell jq .tag dist/metadata.json)
 GIT_COMMIT_SHA=$(shell git rev-parse HEAD)
-AWS_ECR_PUBLIC_ORGANIZATION=qonto
+OCI_REGISTRY=ghcr.io/gbhosal
 BINARY=prometheus-rds-exporter
 HELM_CHART_NAME=prometheus-rds-exporter-chart
 ARCHITECTURE=$(shell uname -m)
@@ -39,7 +39,7 @@ helm-test:
 
 .PHONY: helm-release
 helm-release:
-	./scripts/helm-release.sh $(HELM_CHART_NAME) configs/helm $(RELEASE_VERSION) $(AWS_ECR_PUBLIC_ORGANIZATION)
+	./scripts/helm-release.sh $(HELM_CHART_NAME) configs/helm $(RELEASE_VERSION) $(OCI_REGISTRY)
 
 .PHONY: kubeconform
 kubeconform:
